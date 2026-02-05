@@ -1,0 +1,601 @@
+/* =======================
+   RESET & BASE
+======================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: radial-gradient(circle at top, #1a1a1a, #0b0b0b);
+  color: #f2f2f2;
+}
+
+/* =======================
+   SEZIONI
+======================= */
+.section {
+  min-height: 400px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.section.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* =======================
+   TESTI
+======================= */
+h1 {
+  font-size: 3.2rem;
+  letter-spacing: .15em;
+}
+
+h2 {
+  opacity: .7;
+}
+
+p {
+  line-height: 1.6;
+  margin-top: 1rem;
+}
+
+/* =======================
+   CTA
+======================= */
+.cta,
+.reveal-btn {
+  margin-top: 2rem;
+  padding: .9rem 2rem;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.4);
+  color: inherit;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.cta:hover,
+.reveal-btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+.hidden {
+  display: none;
+}
+
+/* =======================
+   DUAL – CARD
+======================= */
+.cards-wrapper {
+  display: flex;
+  gap: 2rem;
+  perspective: 1200px;
+}
+
+.flip-card {
+  width: 260px;
+  height: 220px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: .8s;
+}
+
+.flip-card.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+
+  border-radius: 16px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.15);
+
+  padding: 1.3rem;
+  text-align: left;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+.flip-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* bottone Scoprimi */
+.discover-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  padding: 6px 12px;
+  font-size: .75rem;
+
+  border-radius: 999px;
+  background: rgba(0,0,0,.35);
+  border: 1px solid rgba(255,255,255,.35);
+  color: #fff;
+
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.discover-btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* =======================
+   INSIEME
+======================= */
+.together-card {
+  position: relative;
+  width: 340px;
+  height: 420px;
+
+  border-radius: 22px;
+  overflow: hidden;
+  margin-top: 1.5rem;
+
+  animation: evolve .6s ease;
+}
+
+@keyframes evolve {
+  from { opacity: 0; transform: scale(.9); }
+  to   { opacity: 1; transform: none; }
+}
+
+.together-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.back-btn {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  padding: .6rem 1.4rem;
+  border-radius: 999px;
+
+  background: rgba(0,0,0,.55);
+  border: 1px solid rgba(255,255,255,.6);
+  color: #fff;
+
+  cursor: pointer;
+}
+
+/* =======================
+   TIMELINE
+======================= */
+.timeline {
+  max-width: 500px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+}
+
+.timeline-line,
+.timeline-line-active {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+}
+
+.timeline-line {
+  top: 0;
+  bottom: 0;
+  background: rgba(255,255,255,.2);
+}
+
+.timeline-line-active {
+  top: 0;
+  height: 0;
+  background: #fff;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 1.4rem;
+  opacity: 0;
+}
+
+.timeline-item {
+  margin: 4rem 0;
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.6);
+  margin: 0 auto .5rem;
+}
+
+.timeline-item.active .dot {
+  background: #fff;
+}
+
+.detail {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: .4s ease;
+}
+
+.timeline-item.active .detail {
+  max-height: 200px;
+  opacity: 1;
+}
+
+/* =======================
+   F1
+======================= */
+.f1 {
+  position: relative;
+  overflow: hidden;
+}
+
+.f1-car {
+  position: relative;
+  width: 64px;
+  align-self: flex-start;
+      margin-top: 4rem;
+    margin-bottom: 4rem;
+}
+
+/* =======================
+   CASA – PORTA
+======================= */
+.house {
+  gap: 1.6rem;
+}
+
+.house-title {
+  font-size: 1.3rem;
+  opacity: .9;
+}
+
+.house-door {
+  background: transparent;
+  border: none;
+  font-size: 4rem;
+  cursor: pointer;
+
+  position: relative;
+  z-index: 10;
+
+  transition: transform .4s ease, opacity .4s ease;
+  animation: doorGlow 2.2s ease-in-out infinite;
+}
+
+@keyframes doorGlow {
+  0%,100% { text-shadow: none; }
+  50% {
+    text-shadow:
+      0 0 12px rgba(255,255,255,.6),
+      0 0 24px rgba(255,255,255,.35);
+  }
+}
+
+.house-door.open {
+  animation: none;
+  transform: translateX(-18px) rotateY(-18deg);
+  opacity: .65;
+}
+
+.house-reveal {
+  font-size: 1.05rem;
+  opacity: .85;
+  animation: fadeUp .5s ease forwards;
+}
+
+.house-coords {
+  text-align: center;
+  animation: fadeUp .6s ease forwards;
+}
+
+/* link poetico */
+.house-link {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+
+  color: #fff;
+  opacity: 0.75;
+
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  transition:
+    opacity .25s ease,
+    transform .25s ease;
+}
+
+/* il pin */
+.house-link {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+
+  color: #fff;
+  opacity: 0.85;
+
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+
+  cursor: pointer;
+  transition:
+    opacity .25s ease,
+    transform .25s ease;
+}
+
+/* pin che invita */
+.house-link::before {
+  content: "📍";
+  font-size: 1.15rem;
+  animation: nudge 1.8s ease-in-out infinite;
+}
+
+/* hover: “sì, puoi cliccarmi” */
+.house-link:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+/* micro movimento */
+@keyframes nudge {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-4px); }
+}
+
+/* click management */
+.house-reveal {
+  pointer-events: none;
+}
+
+.house-coords {
+  pointer-events: auto;
+}
+
+/* animazione base */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* =======================
+   MOBILE
+======================= */
+@media (max-width: 768px) {
+  .cards-wrapper {
+    flex-direction: column;
+  }
+
+  .flip-card {
+    max-width: 320px;
+  }
+
+  .house-door {
+    font-size: 3.5rem;
+  }
+
+  .house-link {
+    font-size: 0.9rem;
+  }
+}
+.house-invite {
+  margin-top: 1.2rem;
+  font-size: 1rem;
+  font-weight: 400;
+
+  color: #fff;
+  opacity: 0.85;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  transition: opacity .25s ease;
+
+
+}
+
+.house-invite:hover {
+  opacity: 1;
+}
+/* =======================
+   CASA – INVITO BUTTON
+======================= */
+.house-invite-btn {
+  margin-top: 1.3rem;
+  padding: 0.55rem 1.4rem;
+
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+
+  color: #fff;
+  text-decoration: none;
+
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.06);
+
+  opacity: 0;
+  transform: translateY(6px);
+
+  transition:
+    opacity .4s ease,
+    transform .10s ease,
+    background .25s ease;
+}
+
+/* quando appare */
+.house-invite-btn.show {
+  opacity: 0.9;
+  transform: none;
+}
+
+/* hover gentile */
+.house-invite-btn:hover {
+  background: rgba(255,255,255,.15);
+  opacity: 1;
+}
+
+/* tap */
+.house-invite-btn:active {
+  transform: scale(0.97);
+}
+
+/* =======================
+   TESTI PONTE (GANCHI)
+======================= */
+.bridge {
+  margin-top: 2.6rem;
+  max-width: 520px;
+
+  font-size: 0.95rem;
+  line-height: 1.7;
+
+  opacity: 0.55;
+  text-align: center;
+}
+
+.bridge2 {
+  margin-top: 10rem;
+  max-width: 520px;
+margin-bottom: 6rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+
+  text-align: center;
+}
+
+.f1-main.bold {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+}
+
+.f1-main.bold span {
+  display: block;
+  letter-spacing: 0.25em;
+  opacity: 0.9;
+}
+
+.f1-main.ghost {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin-bottom: 3rem;
+}
+
+.dot-stop {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.6);
+  margin-top: 1rem;
+}
+.dot-stopg{
+  width: 16px;
+  height: 16px;
+  background-color: green;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.6);
+  margin-top: 1rem;
+}
+
+.dot-stopa{
+  width: 16px;
+  height: 16px;
+  background-color: orange;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.6);
+  margin-top: 1rem;
+}
+
+.dot-stopr{
+  width: 16px;
+  height: 16px;
+  background-color: red;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.6);
+  margin-top: 1rem;
+}
+
+.stoplights {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* tutti spenti di base */
+.dot-stop,
+.dot-stopg,
+.dot-stopa,
+.dot-stopr {
+  opacity: 0.2;
+  filter: grayscale(1);
+  transform: scale(0.8);
+  transition: opacity 0.4s ease, transform 0.4s ease, filter 0.4s ease;
+}
+
+/* quando si accendono */
+.dot-on {
+  opacity: 1;
+  filter: none;
+  transform: scale(1);
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.015);
+    opacity: 1;
+  }
+}
+
+.house.final .house-door {
+  animation: breathe 6s ease-in-out infinite;
+}
